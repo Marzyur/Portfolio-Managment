@@ -1,0 +1,464 @@
+{
+  "scan_timestamp": "2026-04-30T10:35:05.901026",
+  "orchestration_enabled": false,
+  "total_audit_entries": 20,
+  "total_tasks": 0,
+  "audit_trail": [
+    {
+      "timestamp": "2026-04-30T10:35:05.917175",
+      "client_id": "CLI001",
+      "action": "ALLOCATION_CALCULATION",
+      "total_portfolio_value": 4690388.42,
+      "asset_breakdown": {
+        "EQUITY": 2420571.92,
+        "ETF": 135545.0,
+        "MF": 2134271.5
+      },
+      "allocation_percentages": {
+        "EQUITY": 51.61,
+        "ETF": 2.89,
+        "MF": 45.5
+      }
+    },
+    {
+      "timestamp": "2026-04-30T10:35:05.921322",
+      "client_id": "CLI001",
+      "client_name": "Priya Krishnamurthy",
+      "asset_type": "EQUITY",
+      "action": "DRIFT_CALCULATION",
+      "benchmark_source": "IPS_POLICY_STATEMENT",
+      "benchmark_weight_pct": 70.0,
+      "current_weight_pct": 51.61,
+      "drift_pct": 18.39,
+      "drift_formula": "|51.61% - 70.00%| = 18.39%",
+      "threshold_pct": 5.0,
+      "is_breach": true,
+      "severity": "HIGH",
+      "breach_type": "ALLOCATION_DRIFT",
+      "proof_data": {
+        "holdings_analyzed": 4,
+        "asset_market_values": {
+          "EQUITY": 2420571.92,
+          "ETF": 135545.0,
+          "MF": 2134271.5
+        },
+        "total_portfolio_value": 4690388.42
+      }
+    },
+    {
+      "timestamp": "2026-04-30T10:35:05.931121",
+      "client_id": "CLI001",
+      "client_name": "Priya Krishnamurthy",
+      "asset_type": "DEBT",
+      "action": "DRIFT_CALCULATION",
+      "benchmark_source": "IPS_POLICY_STATEMENT",
+      "benchmark_weight_pct": 20.0,
+      "current_weight_pct": 0,
+      "drift_pct": 20.0,
+      "drift_formula": "|0.00% - 20.00%| = 20.00%",
+      "threshold_pct": 5.0,
+      "is_breach": true,
+      "severity": "HIGH",
+      "breach_type": "ALLOCATION_DRIFT",
+      "proof_data": {
+        "holdings_analyzed": 4,
+        "asset_market_values": {
+          "EQUITY": 2420571.92,
+          "ETF": 135545.0,
+          "MF": 2134271.5
+        },
+        "total_portfolio_value": 4690388.42
+      }
+    },
+    {
+      "timestamp": "2026-04-30T10:35:05.941095",
+      "client_id": "CLI001",
+      "client_name": "Priya Krishnamurthy",
+      "asset_type": "MF",
+      "action": "DRIFT_CALCULATION",
+      "benchmark_source": "IPS_POLICY_STATEMENT",
+      "benchmark_weight_pct": 10.0,
+      "current_weight_pct": 45.5,
+      "drift_pct": 35.5,
+      "drift_formula": "|45.50% - 10.00%| = 35.50%",
+      "threshold_pct": 5.0,
+      "is_breach": true,
+      "severity": "HIGH",
+      "breach_type": "ALLOCATION_DRIFT",
+      "proof_data": {
+        "holdings_analyzed": 4,
+        "asset_market_values": {
+          "EQUITY": 2420571.92,
+          "ETF": 135545.0,
+          "MF": 2134271.5
+        },
+        "total_portfolio_value": 4690388.42
+      }
+    },
+    {
+      "timestamp": "2026-04-30T10:35:05.965283",
+      "client_id": "CLI002",
+      "action": "ALLOCATION_CALCULATION",
+      "total_portfolio_value": 4935122.74,
+      "asset_breakdown": {
+        "BOND": 3145300.05,
+        "EQUITY": 1532760.04,
+        "ETF": 99999.0,
+        "MF": 157063.65
+      },
+      "allocation_percentages": {
+        "BOND": 63.73,
+        "EQUITY": 31.06,
+        "ETF": 2.03,
+        "MF": 3.18
+      }
+    },
+    {
+      "timestamp": "2026-04-30T10:35:05.967764",
+      "client_id": "CLI002",
+      "client_name": "Arjun Mehta",
+      "asset_type": "EQUITY",
+      "action": "DRIFT_CALCULATION",
+      "benchmark_source": "IPS_POLICY_STATEMENT",
+      "benchmark_weight_pct": 30.0,
+      "current_weight_pct": 31.06,
+      "drift_pct": 1.06,
+      "drift_formula": "|31.06% - 30.00%| = 1.06%",
+      "threshold_pct": 5.0,
+      "is_breach": false,
+      "severity": "MEDIUM",
+      "breach_type": "ALLOCATION_DRIFT",
+      "proof_data": {
+        "holdings_analyzed": 4,
+        "asset_market_values": {
+          "BOND": 3145300.05,
+          "EQUITY": 1532760.04,
+          "ETF": 99999.0,
+          "MF": 157063.65
+        },
+        "total_portfolio_value": 4935122.74
+      }
+    },
+    {
+      "timestamp": "2026-04-30T10:35:05.969772",
+      "client_id": "CLI002",
+      "client_name": "Arjun Mehta",
+      "asset_type": "DEBT",
+      "action": "DRIFT_CALCULATION",
+      "benchmark_source": "IPS_POLICY_STATEMENT",
+      "benchmark_weight_pct": 50.0,
+      "current_weight_pct": 0,
+      "drift_pct": 50.0,
+      "drift_formula": "|0.00% - 50.00%| = 50.00%",
+      "threshold_pct": 5.0,
+      "is_breach": true,
+      "severity": "HIGH",
+      "breach_type": "ALLOCATION_DRIFT",
+      "proof_data": {
+        "holdings_analyzed": 4,
+        "asset_market_values": {
+          "BOND": 3145300.05,
+          "EQUITY": 1532760.04,
+          "ETF": 99999.0,
+          "MF": 157063.65
+        },
+        "total_portfolio_value": 4935122.74
+      }
+    },
+    {
+      "timestamp": "2026-04-30T10:35:05.976051",
+      "client_id": "CLI002",
+      "client_name": "Arjun Mehta",
+      "asset_type": "MF",
+      "action": "DRIFT_CALCULATION",
+      "benchmark_source": "IPS_POLICY_STATEMENT",
+      "benchmark_weight_pct": 20.0,
+      "current_weight_pct": 3.18,
+      "drift_pct": 16.82,
+      "drift_formula": "|3.18% - 20.00%| = 16.82%",
+      "threshold_pct": 5.0,
+      "is_breach": true,
+      "severity": "HIGH",
+      "breach_type": "ALLOCATION_DRIFT",
+      "proof_data": {
+        "holdings_analyzed": 4,
+        "asset_market_values": {
+          "BOND": 3145300.05,
+          "EQUITY": 1532760.04,
+          "ETF": 99999.0,
+          "MF": 157063.65
+        },
+        "total_portfolio_value": 4935122.74
+      }
+    },
+    {
+      "timestamp": "2026-04-30T10:35:05.997310",
+      "client_id": "CLI003",
+      "action": "ALLOCATION_CALCULATION",
+      "total_portfolio_value": 2763534.29,
+      "asset_breakdown": {
+        "EQUITY": 2386270.08,
+        "ETF": 351756.01,
+        "MF": 25508.2
+      },
+      "allocation_percentages": {
+        "EQUITY": 86.35,
+        "ETF": 12.73,
+        "MF": 0.92
+      }
+    },
+    {
+      "timestamp": "2026-04-30T10:35:05.997310",
+      "client_id": "CLI003",
+      "client_name": "Sarah Dsouza",
+      "asset_type": "EQUITY",
+      "action": "DRIFT_CALCULATION",
+      "benchmark_source": "IPS_POLICY_STATEMENT",
+      "benchmark_weight_pct": 85.0,
+      "current_weight_pct": 86.35,
+      "drift_pct": 1.35,
+      "drift_formula": "|86.35% - 85.00%| = 1.35%",
+      "threshold_pct": 5.0,
+      "is_breach": false,
+      "severity": "MEDIUM",
+      "breach_type": "ALLOCATION_DRIFT",
+      "proof_data": {
+        "holdings_analyzed": 4,
+        "asset_market_values": {
+          "EQUITY": 2386270.08,
+          "ETF": 351756.01,
+          "MF": 25508.2
+        },
+        "total_portfolio_value": 2763534.29
+      }
+    },
+    {
+      "timestamp": "2026-04-30T10:35:06.000018",
+      "client_id": "CLI003",
+      "client_name": "Sarah Dsouza",
+      "asset_type": "DEBT",
+      "action": "DRIFT_CALCULATION",
+      "benchmark_source": "IPS_POLICY_STATEMENT",
+      "benchmark_weight_pct": 10.0,
+      "current_weight_pct": 0,
+      "drift_pct": 10.0,
+      "drift_formula": "|0.00% - 10.00%| = 10.00%",
+      "threshold_pct": 5.0,
+      "is_breach": true,
+      "severity": "MEDIUM",
+      "breach_type": "ALLOCATION_DRIFT",
+      "proof_data": {
+        "holdings_analyzed": 4,
+        "asset_market_values": {
+          "EQUITY": 2386270.08,
+          "ETF": 351756.01,
+          "MF": 25508.2
+        },
+        "total_portfolio_value": 2763534.29
+      }
+    },
+    {
+      "timestamp": "2026-04-30T10:35:06.008199",
+      "client_id": "CLI003",
+      "client_name": "Sarah Dsouza",
+      "asset_type": "MF",
+      "action": "DRIFT_CALCULATION",
+      "benchmark_source": "IPS_POLICY_STATEMENT",
+      "benchmark_weight_pct": 5.0,
+      "current_weight_pct": 0.92,
+      "drift_pct": 4.08,
+      "drift_formula": "|0.92% - 5.00%| = 4.08%",
+      "threshold_pct": 5.0,
+      "is_breach": false,
+      "severity": "MEDIUM",
+      "breach_type": "ALLOCATION_DRIFT",
+      "proof_data": {
+        "holdings_analyzed": 4,
+        "asset_market_values": {
+          "EQUITY": 2386270.08,
+          "ETF": 351756.01,
+          "MF": 25508.2
+        },
+        "total_portfolio_value": 2763534.29
+      }
+    },
+    {
+      "timestamp": "2026-04-30T10:35:06.018029",
+      "client_id": "CLI004",
+      "action": "ALLOCATION_CALCULATION",
+      "total_portfolio_value": 2129619.98,
+      "asset_breakdown": {
+        "EQUITY": 2129619.98,
+        "MF": 0.0
+      },
+      "allocation_percentages": {
+        "EQUITY": 100.0,
+        "MF": 0.0
+      }
+    },
+    {
+      "timestamp": "2026-04-30T10:35:06.020068",
+      "client_id": "CLI004",
+      "client_name": "Vikram Singh",
+      "asset_type": "EQUITY",
+      "action": "DRIFT_CALCULATION",
+      "benchmark_source": "IPS_POLICY_STATEMENT",
+      "benchmark_weight_pct": 60.0,
+      "current_weight_pct": 100.0,
+      "drift_pct": 40.0,
+      "drift_formula": "|100.00% - 60.00%| = 40.00%",
+      "threshold_pct": 5.0,
+      "is_breach": true,
+      "severity": "HIGH",
+      "breach_type": "ALLOCATION_DRIFT",
+      "proof_data": {
+        "holdings_analyzed": 4,
+        "asset_market_values": {
+          "EQUITY": 2129619.98,
+          "MF": 0.0
+        },
+        "total_portfolio_value": 2129619.98
+      }
+    },
+    {
+      "timestamp": "2026-04-30T10:35:06.031159",
+      "client_id": "CLI004",
+      "client_name": "Vikram Singh",
+      "asset_type": "DEBT",
+      "action": "DRIFT_CALCULATION",
+      "benchmark_source": "IPS_POLICY_STATEMENT",
+      "benchmark_weight_pct": 30.0,
+      "current_weight_pct": 0,
+      "drift_pct": 30.0,
+      "drift_formula": "|0.00% - 30.00%| = 30.00%",
+      "threshold_pct": 5.0,
+      "is_breach": true,
+      "severity": "HIGH",
+      "breach_type": "ALLOCATION_DRIFT",
+      "proof_data": {
+        "holdings_analyzed": 4,
+        "asset_market_values": {
+          "EQUITY": 2129619.98,
+          "MF": 0.0
+        },
+        "total_portfolio_value": 2129619.98
+      }
+    },
+    {
+      "timestamp": "2026-04-30T10:35:06.041556",
+      "client_id": "CLI004",
+      "client_name": "Vikram Singh",
+      "asset_type": "MF",
+      "action": "DRIFT_CALCULATION",
+      "benchmark_source": "IPS_POLICY_STATEMENT",
+      "benchmark_weight_pct": 10.0,
+      "current_weight_pct": 0.0,
+      "drift_pct": 10.0,
+      "drift_formula": "|0.00% - 10.00%| = 10.00%",
+      "threshold_pct": 5.0,
+      "is_breach": true,
+      "severity": "MEDIUM",
+      "breach_type": "ALLOCATION_DRIFT",
+      "proof_data": {
+        "holdings_analyzed": 4,
+        "asset_market_values": {
+          "EQUITY": 2129619.98,
+          "MF": 0.0
+        },
+        "total_portfolio_value": 2129619.98
+      }
+    },
+    {
+      "timestamp": "2026-04-30T10:35:06.059823",
+      "client_id": "CLI005",
+      "action": "ALLOCATION_CALCULATION",
+      "total_portfolio_value": 2041604.03,
+      "asset_breakdown": {
+        "EQUITY": 1393980.03,
+        "ETF": 122160.0,
+        "MF": 525464.0
+      },
+      "allocation_percentages": {
+        "EQUITY": 68.28,
+        "ETF": 5.98,
+        "MF": 25.74
+      }
+    },
+    {
+      "timestamp": "2026-04-30T10:35:06.062936",
+      "client_id": "CLI005",
+      "client_name": "Anita Rao",
+      "asset_type": "EQUITY",
+      "action": "DRIFT_CALCULATION",
+      "benchmark_source": "IPS_POLICY_STATEMENT",
+      "benchmark_weight_pct": 65.0,
+      "current_weight_pct": 68.28,
+      "drift_pct": 3.28,
+      "drift_formula": "|68.28% - 65.00%| = 3.28%",
+      "threshold_pct": 5.0,
+      "is_breach": false,
+      "severity": "MEDIUM",
+      "breach_type": "ALLOCATION_DRIFT",
+      "proof_data": {
+        "holdings_analyzed": 4,
+        "asset_market_values": {
+          "EQUITY": 1393980.03,
+          "ETF": 122160.0,
+          "MF": 525464.0
+        },
+        "total_portfolio_value": 2041604.03
+      }
+    },
+    {
+      "timestamp": "2026-04-30T10:35:06.063927",
+      "client_id": "CLI005",
+      "client_name": "Anita Rao",
+      "asset_type": "DEBT",
+      "action": "DRIFT_CALCULATION",
+      "benchmark_source": "IPS_POLICY_STATEMENT",
+      "benchmark_weight_pct": 25.0,
+      "current_weight_pct": 0,
+      "drift_pct": 25.0,
+      "drift_formula": "|0.00% - 25.00%| = 25.00%",
+      "threshold_pct": 5.0,
+      "is_breach": true,
+      "severity": "HIGH",
+      "breach_type": "ALLOCATION_DRIFT",
+      "proof_data": {
+        "holdings_analyzed": 4,
+        "asset_market_values": {
+          "EQUITY": 1393980.03,
+          "ETF": 122160.0,
+          "MF": 525464.0
+        },
+        "total_portfolio_value": 2041604.03
+      }
+    },
+    {
+      "timestamp": "2026-04-30T10:35:06.072356",
+      "client_id": "CLI005",
+      "client_name": "Anita Rao",
+      "asset_type": "MF",
+      "action": "DRIFT_CALCULATION",
+      "benchmark_source": "IPS_POLICY_STATEMENT",
+      "benchmark_weight_pct": 10.0,
+      "current_weight_pct": 25.74,
+      "drift_pct": 15.74,
+      "drift_formula": "|25.74% - 10.00%| = 15.74%",
+      "threshold_pct": 5.0,
+      "is_breach": true,
+      "severity": "HIGH",
+      "breach_type": "ALLOCATION_DRIFT",
+      "proof_data": {
+        "holdings_analyzed": 4,
+        "asset_market_values": {
+          "EQUITY": 1393980.03,
+          "ETF": 122160.0,
+          "MF": 525464.0
+        },
+        "total_portfolio_value": 2041604.03
+      }
+    }
+  ],
+  "task_history": []
+}

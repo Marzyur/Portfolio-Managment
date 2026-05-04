@@ -1,0 +1,21 @@
+Client_ID,Client_Name,Profile,Asset_Name,Ticker,Asset_Type,Units,Price_NAV,Market_Value,Timestamp
+CLI001,Priya Krishnamurthy,Moderate-High (Tech-Heavy + Core Index),INFY.NS,INFY.NS,EQUITY,1100,1154.6,1270059.97,2026-04-26 23:45:31
+CLI001,Priya Krishnamurthy,Moderate-High (Tech-Heavy + Core Index),TCS.NS,TCS.NS,EQUITY,480,2396.9,1150511.95,2026-04-26 23:45:31
+CLI001,Priya Krishnamurthy,Moderate-High (Tech-Heavy + Core Index),Nifty 50 ETF,NIFTYBEES.NS,ETF,500,271.09,135545.0,2026-04-26 23:45:32
+CLI001,Priya Krishnamurthy,Moderate-High (Tech-Heavy + Core Index),ICICI Pru IT Fund,120847,MF,5000,426.85,2134271.5,2026-04-26 23:45:32
+CLI002,Arjun Mehta,"Conservative (Debt, Gold & G-Secs)",Bharat Bond ETF 2030,EBBETF0430.NS,BOND,2000,1572.65,3145300.05,2026-04-26 23:45:32
+CLI002,Arjun Mehta,"Conservative (Debt, Gold & G-Secs)",SBI Gold ETF,SETFGOLD.NS,EQUITY,12000,127.73,1532760.04,2026-04-26 23:45:32
+CLI002,Arjun Mehta,"Conservative (Debt, Gold & G-Secs)",Nippon Liquid ETF,LIQUIDBEES.NS,ETF,100,999.99,99999.0,2026-04-26 23:45:33
+CLI002,Arjun Mehta,"Conservative (Debt, Gold & G-Secs)",Quant Small Cap,119551,MF,1500,104.71,157063.65,2026-04-26 23:45:33
+CLI003,Sarah Dsouza,Aggressive (Growth & Global Tech),ETERNAL.NS,ETERNAL.NS,EQUITY,8000,256.79,2054320.07,2026-04-26 23:45:33
+CLI003,Sarah Dsouza,Aggressive (Growth & Global Tech),RELIANCE.NS,RELIANCE.NS,EQUITY,250,1327.8,331950.01,2026-04-26 23:45:34
+CLI003,Sarah Dsouza,Aggressive (Growth & Global Tech),Motilal Nasdaq 100 ETF,MON100.NS,ETF,1200,293.13,351756.01,2026-04-26 23:45:34
+CLI003,Sarah Dsouza,Aggressive (Growth & Global Tech),Parag Parikh Flexi Cap,146115,MF,2000,12.75,25508.2,2026-04-26 23:45:34
+CLI004,Vikram Singh,Balanced (Bluechip & Dividend),ICICIBANK.NS,ICICIBANK.NS,EQUITY,800,1326.2,1060959.96,2026-04-26 23:45:34
+CLI004,Vikram Singh,Balanced (Bluechip & Dividend),ITC Ltd (Dividend),ITC.NS,EQUITY,2000,301.6,603200.01,2026-04-26 23:45:35
+CLI004,Vikram Singh,Balanced (Bluechip & Dividend),HINDUNILVR.NS,HINDUNILVR.NS,EQUITY,200,2327.3,465460.01,2026-04-26 23:45:35
+CLI004,Vikram Singh,Balanced (Bluechip & Dividend),Mirae Asset Healthcare,118671,MF,4000,0.0,0.0,2026-04-26 23:45:35
+CLI005,Anita Rao,ESG & Green Energy Sector,ADANIGREEN.NS,ADANIGREEN.NS,EQUITY,600,1235.8,741480.03,2026-04-26 23:45:35
+CLI005,Anita Rao,ESG & Green Energy Sector,TATAPOWER.NS,TATAPOWER.NS,EQUITY,1500,435.0,652500.0,2026-04-26 23:45:36
+CLI005,Anita Rao,ESG & Green Energy Sector,Invesco ESG ETF,ESG.NS,ETF,3000,40.72,122160.0,2026-04-26 23:45:36
+CLI005,Anita Rao,ESG & Green Energy Sector,Axis ESG Equity,120503,MF,5000,105.09,525464.0,2026-04-26 23:45:36

@@ -1,0 +1,108 @@
+{
+  "scan_timestamp": "2026-04-30T18:53:10.863629",
+  "orchestration_enabled": true,
+  "total_audit_entries": 4,
+  "total_tasks": 1,
+  "audit_trail": [
+    {
+      "timestamp": "2026-04-30T18:53:10.894128",
+      "client_id": "CLI001",
+      "action": "ALLOCATION_CALCULATION",
+      "total_portfolio_value": 4690388.42,
+      "asset_breakdown": {
+        "EQUITY": 2420571.92,
+        "ETF": 135545.0,
+        "MF": 2134271.5
+      },
+      "allocation_percentages": {
+        "EQUITY": 51.61,
+        "ETF": 2.89,
+        "MF": 45.5
+      }
+    },
+    {
+      "timestamp": "2026-04-30T18:53:10.896143",
+      "client_id": "CLI001",
+      "client_name": "Priya Krishnamurthy",
+      "asset_type": "EQUITY",
+      "action": "DRIFT_CALCULATION",
+      "benchmark_source": "IPS_POLICY_STATEMENT",
+      "benchmark_weight_pct": 70.0,
+      "current_weight_pct": 51.61,
+      "drift_pct": 18.39,
+      "drift_formula": "|51.61% - 70.00%| = 18.39%",
+      "threshold_pct": 5.0,
+      "is_breach": true,
+      "severity": "HIGH",
+      "breach_type": "ALLOCATION_DRIFT",
+      "proof_data": {
+        "holdings_analyzed": 4,
+        "asset_market_values": {
+          "EQUITY": 2420571.92,
+          "ETF": 135545.0,
+          "MF": 2134271.5
+        },
+        "total_portfolio_value": 4690388.42
+      }
+    },
+    {
+      "timestamp": "2026-04-30T18:53:10.908679",
+      "client_id": "CLI001",
+      "client_name": "Priya Krishnamurthy",
+      "asset_type": "DEBT",
+      "action": "DRIFT_CALCULATION",
+      "benchmark_source": "IPS_POLICY_STATEMENT",
+      "benchmark_weight_pct": 20.0,
+      "current_weight_pct": 0,
+      "drift_pct": 20.0,
+      "drift_formula": "|0.00% - 20.00%| = 20.00%",
+      "threshold_pct": 5.0,
+      "is_breach": true,
+      "severity": "HIGH",
+      "breach_type": "ALLOCATION_DRIFT",
+      "proof_data": {
+        "holdings_analyzed": 4,
+        "asset_market_values": {
+          "EQUITY": 2420571.92,
+          "ETF": 135545.0,
+          "MF": 2134271.5
+        },
+        "total_portfolio_value": 4690388.42
+      }
+    },
+    {
+      "timestamp": "2026-04-30T18:53:10.922092",
+      "client_id": "CLI001",
+      "client_name": "Priya Krishnamurthy",
+      "asset_type": "MF",
+      "action": "DRIFT_CALCULATION",
+      "benchmark_source": "IPS_POLICY_STATEMENT",
+      "benchmark_weight_pct": 10.0,
+      "current_weight_pct": 45.5,
+      "drift_pct": 35.5,
+      "drift_formula": "|45.50% - 10.00%| = 35.50%",
+      "threshold_pct": 5.0,
+      "is_breach": true,
+      "severity": "HIGH",
+      "breach_type": "ALLOCATION_DRIFT",
+      "proof_data": {
+        "holdings_analyzed": 4,
+        "asset_market_values": {
+          "EQUITY": 2420571.92,
+          "ETF": 135545.0,
+          "MF": 2134271.5
+        },
+        "total_portfolio_value": 4690388.42
+      }
+    }
+  ],
+  "task_history": [
+    {
+      "timestamp": "2026-04-30T18:53:10.854967",
+      "client_id": "CLI001",
+      "task": "breach_detection",
+      "status": "completed",
+      "agent_response_length": 1114
+    }
+  ]
+}
