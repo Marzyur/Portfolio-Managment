@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """
 Quantica Azure Deployment Automation Script
-Deploys the entire Quantica system to Azure with one command
+Deploys the entire Quantica system to Azure with one command 
+add
 """
 import subprocess
 import sys

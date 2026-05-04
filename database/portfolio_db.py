@@ -1,7 +1,7 @@
 """
 Quantica Portfolio Database Module
 Handles all reads from the local SQLite quantica_wealth.db.
-
+add
 This is separate from audit_db.py (Azure SQL) which handles the audit trail.
 """
 import sqlite3

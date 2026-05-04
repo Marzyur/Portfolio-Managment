@@ -1,6 +1,6 @@
 """
 Quantica Main Entry Point
-Run this to execute the full pipeline
+Run this to execute the full pipeline v1
 """
 import sys
 import os

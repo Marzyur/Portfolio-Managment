@@ -1,5 +1,5 @@
 """
-Quantica Configuration
+Quantica Configuration v1
 """
 import os
 

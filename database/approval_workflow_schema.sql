@@ -1,6 +1,6 @@
 -- Quantica Bidirectional Approval Workflow Tables
 -- Database schema for storing approval decisions and client submissions
-
+--1
 -- ==================== APPROVAL DECISIONS TABLE ====================
 CREATE TABLE IF NOT EXISTS approval_decisions (
     id INT PRIMARY KEY IDENTITY(1,1),
