@@ -50,7 +50,7 @@ def get_audit_database():
 
 @st.cache_data(ttl=300)
 def load_portfolio_data() -> pd.DataFrame:
-    """Primary data loader — SQLite DB, CSV fallback."""
+    """Primary data loader — Azure SQL newquantica database (no local fallback)."""
     try:
         return load_portfolio_flat()
     except Exception as e:
@@ -404,9 +404,20 @@ elif portal_type == "Relationship Manager" and view == "Rebalancing Scenarios":
 
             scenarios = rebalancer.generate_rebalancing_scenarios(client_data_copy, breach_info)
 
-            scenario_types        = [s["scenario_type"] for s in scenarios]
-            selected_scenario_type = st.radio("Choose Scenario:", scenario_types, horizontal=True)
-            scenario = next(s for s in scenarios if s["scenario_type"] == selected_scenario_type)
+            # Map client risk profile to single scenario type
+            profile_to_scenario = {
+                "conservative": "CONSERVATIVE",
+                "moderate": "BALANCED",
+                "moderate-high": "BALANCED",
+                "moderate-conservative": "CONSERVATIVE",
+                "aggressive": "FULL_REBALANCE",
+            }
+            selected_scenario_type = profile_to_scenario.get(client_profile.lower(), "BALANCED")
+            
+            # Find matching scenario; if not found, use first available
+            scenario = next((s for s in scenarios if s["scenario_type"] == selected_scenario_type), scenarios[0])
+            
+            st.success(f"✓ Applied **{selected_scenario_type}** strategy based on your {client_profile} risk profile")
 
             scenario["total_turnover"]      = scenario.get("total_turnover") or scenario.get("turnover", 0)
             scenario["estimated_tax_impact"] = scenario.get("estimated_tax_impact") or scenario.get("tax_impact", 0)

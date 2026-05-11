@@ -1,6 +1,6 @@
 """
 Quantica Database Module
-Provides SQLite and Azure SQL database access
+Provides Azure SQL database access (newquantica and quantica_audit)
 """
 
 from .audit_db import AuditDatabase

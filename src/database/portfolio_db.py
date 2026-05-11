@@ -35,59 +35,39 @@ def get_connection():
 
 def load_portfolio_flat() -> pd.DataFrame:
     """
-    Returns portfolio holdings as a flat DataFrame matching the CSV schema:
+    Returns portfolio holdings as a flat DataFrame from Azure SQL newquantica database:
     Client_ID, Client_Name, Profile, Asset_Name, Ticker, Asset_Type,
     Units, Price_NAV, Market_Value, Timestamp
-
-    This is the primary replacement for pd.read_csv('resources/quantica_multi_client_data.csv').
-    Falls back to CSV if DB is unavailable.
     """
-    try:
-        conn = get_connection()
-        query = """
-            SELECT
-                c.Client_ID,
-                c.Legal_Full_Name        AS Client_Name,
-                c.Risk_Profile           AS Profile,
-                i.Instrument_Name        AS Asset_Name,
-                i.Ticker,
-                i.Instrument_Type        AS Asset_Type,
-                h.Units,
-                mp.Price                 AS Price_NAV,
-                h.Market_Value,
-                h.Valuation_Date         AS Timestamp
-            FROM HOLDING h
-            JOIN PORTFOLIO  p  ON h.Portfolio_ID  = p.Portfolio_ID
-            JOIN CLIENT     c  ON p.Client_ID      = c.Client_ID
-            JOIN INSTRUMENT i  ON h.Instrument_ID  = i.Instrument_ID
-            LEFT JOIN MARKET_PRICE mp
-                ON  i.Instrument_ID = mp.Instrument_ID
-                AND mp.Price_Date   = h.Valuation_Date
-            ORDER BY c.Client_ID, i.Instrument_Type
-        """
-        df = pd.read_sql_query(query, conn)
-        conn.close()
-        logger.info(f"✓ Loaded {len(df)} holdings from Azure SQL for {df['Client_ID'].nunique()} clients")
-        return df
-
-    except Exception as e:
-        logger.warning(f"Azure SQL load failed ({e}), falling back to CSV")
-        return _csv_fallback()
+    conn = get_connection()
+    query = """
+        SELECT
+            c.Client_ID,
+            c.Legal_Full_Name        AS Client_Name,
+            c.Risk_Profile           AS Profile,
+            i.Instrument_Name        AS Asset_Name,
+            i.Ticker,
+            i.Instrument_Type        AS Asset_Type,
+            h.Units,
+            mp.Price                 AS Price_NAV,
+            h.Market_Value,
+            h.Valuation_Date         AS Timestamp
+        FROM HOLDING h
+        JOIN PORTFOLIO  p  ON h.Portfolio_ID  = p.Portfolio_ID
+        JOIN CLIENT     c  ON p.Client_ID      = c.Client_ID
+        JOIN INSTRUMENT i  ON h.Instrument_ID  = i.Instrument_ID
+        LEFT JOIN MARKET_PRICE mp
+            ON  i.Instrument_ID = mp.Instrument_ID
+            AND mp.Price_Date   = h.Valuation_Date
+        ORDER BY c.Client_ID, i.Instrument_Type
+    """
+    df = pd.read_sql_query(query, conn)
+    conn.close()
+    logger.info(f"✓ Loaded {len(df)} holdings from Azure SQL for {df['Client_ID'].nunique()} clients")
+    return df
 
 
-def _csv_fallback() -> pd.DataFrame:
-    """Fallback to CSV if Azure SQL is unavailable."""
-    # Try multiple paths
-    project_root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-    csv_paths = [
-        os.path.join(project_root, 'resources', 'quantica_multi_client_data.csv'),
-        os.path.join(os.getcwd(), 'resources', 'quantica_multi_client_data.csv'),
-    ]
-    for csv_path in csv_paths:
-        if os.path.exists(csv_path):
-            logger.info(f"Using CSV fallback from {csv_path}")
-            return pd.read_csv(csv_path)
-    raise FileNotFoundError("Neither Azure SQL DB nor CSV fallback found.")
+
 
 
 def load_clients() -> pd.DataFrame:
