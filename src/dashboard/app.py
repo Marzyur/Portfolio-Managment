@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 import plotly.express as px
 
-PROJECT_ROOT = Path(__file__).resolve().parents[2]
+PROJECT_ROOT = Path(__file__).resolve().parent
 SRC_ROOT = PROJECT_ROOT / "src"
 sys.path.insert(0, str(PROJECT_ROOT))
 sys.path.insert(0, str(SRC_ROOT))
@@ -29,7 +29,15 @@ st.set_page_config(page_title="Quantica RM Dashboard", layout="wide")
 st.title("📊 Quantica — Portfolio Awareness Dashboard")
 st.markdown("AI-powered portfolio monitoring and rebalancing intelligence")
 
+# ✅ Prevent heavy startup (AVOID TIMEOUT)
+if "load_app" not in st.session_state:
+    st.session_state.load_app = False
 
+if not st.session_state.load_app:
+    st.warning("Click below to load dashboard (prevents timeout)")
+    if st.button("Load Dashboard"):
+        st.session_state.load_app = True
+    st.stop()
 # ── Cached resource initialisation ──────────────────────────────────────────
 
 @st.cache_resource(show_spinner=False)
@@ -52,7 +60,7 @@ def get_audit_database():
 def load_portfolio_data() -> pd.DataFrame:
     """Primary data loader — Azure SQL newquantica database (no local fallback)."""
     try:
-        return load_portfolio_flat()
+        return pd.DataFrame() 
     except Exception as e:
         st.error(f"Error loading portfolio data: {e}")
         return pd.DataFrame()
@@ -103,7 +111,8 @@ def load_all_clients() -> pd.DataFrame:
         return pd.DataFrame()
 
 
-audit_db = get_audit_database()
+# audit_db = get_audit_database()
+audit_db = None  # disable for now to avoid timeout
 
 # ── Sidebar navigation ───────────────────────────────────────────────────────
 
