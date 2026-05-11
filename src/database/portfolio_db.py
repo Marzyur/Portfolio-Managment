@@ -1,37 +1,36 @@
 """
 Quantica Portfolio Database Module
-Handles all reads from the local SQLite quantica_wealth.db.
+Handles all reads from Azure SQL newquantica database.
 
-This is separate from audit_db.py (Azure SQL) which handles the audit trail.
+This is separate from audit_db.py (Azure SQL quantica_audit) which handles the audit trail.
 """
-import sqlite3
+import pymssql
 import pandas as pd
 import os
 import logging
+from dotenv import load_dotenv
 
 logger = logging.getLogger(__name__)
 
-def _find_db() -> str:
-    """Find DB by searching upward from cwd."""
-    candidates = [
-        os.path.join(os.getcwd(), 'database', 'quantica_wealth.db'),
-        os.path.join(os.getcwd(), '..', 'database', 'quantica_wealth.db'),
-        os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'database', 'quantica_wealth.db'),
-    ]
-    for path in candidates:
-        resolved = os.path.normpath(path)
-        if os.path.exists(resolved):
-            return resolved
-    return candidates[0]  # Let get_connection() raise a clear error
-
-DB_PATH = _find_db()
-
+# Load environment variables from .env
+load_dotenv()
 
 def get_connection():
-    """Return a SQLite connection to quantica_wealth.db."""
-    if not os.path.exists(DB_PATH):
-        raise FileNotFoundError(f"quantica_wealth.db not found at: {DB_PATH}")
-    return sqlite3.connect(DB_PATH)
+    """Return a pymssql connection to Azure SQL newquantica database."""
+    server = os.getenv('SQL_SERVER', 'quantica-sql-9308.database.windows.net')
+    user = os.getenv('SQL_USERNAME', 'sqladmin')
+    password = os.getenv('SQL_PASSWORD', 'Quantica@2026!Pass')
+    database = 'newquantica'
+    
+    conn = pymssql.connect(
+        server=server,
+        user=user,
+        password=password,
+        database=database,
+        timeout=30,
+        tds_version='7.2'
+    )
+    return conn
 
 
 def load_portfolio_flat() -> pd.DataFrame:
@@ -68,25 +67,31 @@ def load_portfolio_flat() -> pd.DataFrame:
         """
         df = pd.read_sql_query(query, conn)
         conn.close()
-        logger.info(f"✓ Loaded {len(df)} holdings from SQLite for {df['Client_ID'].nunique()} clients")
+        logger.info(f"✓ Loaded {len(df)} holdings from Azure SQL for {df['Client_ID'].nunique()} clients")
         return df
 
     except Exception as e:
-        logger.warning(f"SQLite load failed ({e}), falling back to CSV")
+        logger.warning(f"Azure SQL load failed ({e}), falling back to CSV")
         return _csv_fallback()
 
 
 def _csv_fallback() -> pd.DataFrame:
-    """Fallback to CSV if SQLite is unavailable."""
-    csv_path = os.path.join(_PROJECT_ROOT, 'resources', 'quantica_multi_client_data.csv')
-    if os.path.exists(csv_path):
-        logger.info("Using CSV fallback")
-        return pd.read_csv(csv_path)
-    raise FileNotFoundError("Neither SQLite DB nor CSV fallback found.")
+    """Fallback to CSV if Azure SQL is unavailable."""
+    # Try multiple paths
+    project_root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    csv_paths = [
+        os.path.join(project_root, 'resources', 'quantica_multi_client_data.csv'),
+        os.path.join(os.getcwd(), 'resources', 'quantica_multi_client_data.csv'),
+    ]
+    for csv_path in csv_paths:
+        if os.path.exists(csv_path):
+            logger.info(f"Using CSV fallback from {csv_path}")
+            return pd.read_csv(csv_path)
+    raise FileNotFoundError("Neither Azure SQL DB nor CSV fallback found.")
 
 
 def load_clients() -> pd.DataFrame:
-    """Returns CLIENT table."""
+    """Returns CLIENT table from Azure SQL."""
     conn = get_connection()
     df = pd.read_sql_query("SELECT * FROM CLIENT", conn)
     conn.close()
@@ -94,7 +99,7 @@ def load_clients() -> pd.DataFrame:
 
 
 def load_portfolio_valuations() -> pd.DataFrame:
-    """Returns latest PORTFOLIO_VALUATION per portfolio with client name."""
+    """Returns latest PORTFOLIO_VALUATION per portfolio with client name from Azure SQL."""
     conn = get_connection()
     query = """
         SELECT
@@ -115,7 +120,7 @@ def load_portfolio_valuations() -> pd.DataFrame:
 
 
 def load_ips_constraints() -> pd.DataFrame:
-    """Returns all IPS constraints with client and portfolio context."""
+    """Returns all IPS constraints with client and portfolio context from Azure SQL."""
     conn = get_connection()
     query = """
         SELECT
@@ -137,7 +142,7 @@ def load_ips_constraints() -> pd.DataFrame:
 
 
 def load_compliance_breaches() -> pd.DataFrame:
-    """Returns open compliance breaches with client context."""
+    """Returns open compliance breaches with client context from Azure SQL."""
     conn = get_connection()
     query = """
         SELECT
@@ -164,7 +169,7 @@ def load_compliance_breaches() -> pd.DataFrame:
 
 
 def load_ips_allocations() -> pd.DataFrame:
-    """Returns IPS target allocations per client."""
+    """Returns IPS target allocations per client from Azure SQL."""
     conn = get_connection()
     query = """
         SELECT

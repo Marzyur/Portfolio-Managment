@@ -1,8 +1,9 @@
 """
 Quantica Audit Database Module
 Handles all interactions with Azure SQL for compliance audit trail
+Uses pymssql instead of pyodbc (no ODBC driver required)
 """
-import pyodbc
+import pymssql
 import json
 from datetime import datetime
 import os
@@ -30,21 +31,22 @@ class AuditDatabase:
     def connect(self):
         """Establish connection to Azure SQL"""
         try:
-            self.connection_string = f"""
-                Driver={{ODBC Driver 17 for SQL Server}};
-                Server=tcp:{self.server},1433;
-                Database={self.database};
-                Uid={self.username};
-                Pwd={self.password};
-                Encrypt=yes;
-                TrustServerCertificate=no;
-                Connection Timeout=30;
-            """
-            self.connection = pyodbc.connect(self.connection_string)
+            # Using pymssql for direct connection (no ODBC driver needed)
+            self.connection = pymssql.connect(
+                server=self.server,
+                user=self.username,
+                password=self.password,
+                database=self.database,
+                timeout=30,
+                tds_version='7.2'
+            )
             print(f"✓ Connected to Azure SQL: {self.server}/{self.database}")
             return True
-        except Exception as e:
+        except pymssql.Error as e:
             print(f"✗ Database connection failed: {e}")
+            return False
+        except Exception as e:
+            print(f"✗ Unexpected error: {e}")
             return False
     
     def disconnect(self):
@@ -61,7 +63,7 @@ class AuditDatabase:
                 INSERT INTO portfolio_breaches 
                 (client_id, client_name, profile, asset_type, current_allocation, 
                  benchmark_allocation, drift_pct, severity)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
             """
             cursor.execute(query, (
                 breach_data['client_id'],
@@ -90,7 +92,7 @@ class AuditDatabase:
                 INSERT INTO rebalancing_scenarios 
                 (breach_id, client_id, scenario_type, turnover_pct, 
                  estimated_tax_impact, trades_json)
-                VALUES (?, ?, ?, ?, ?, ?)
+                VALUES (%s, %s, %s, %s, %s, %s)
             """
             cursor.execute(query, (
                 breach_id,
@@ -115,7 +117,7 @@ class AuditDatabase:
                 query = """
                     INSERT INTO compliance_checks 
                     (scenario_id, check_type, severity, message, passed)
-                    VALUES (?, ?, ?, ?, ?)
+                    VALUES (%s, %s, %s, %s, %s)
                 """
                 cursor.execute(query, (
                     scenario_id,
@@ -137,7 +139,7 @@ class AuditDatabase:
                 INSERT INTO rm_approvals 
                 (scenario_id, breach_id, client_id, rm_name, approval_status, 
                  approval_comments)
-                VALUES (?, ?, ?, ?, ?, ?)
+                VALUES (%s, %s, %s, %s, %s, %s)
             """
             cursor.execute(query, (
                 scenario_id,
@@ -161,7 +163,7 @@ class AuditDatabase:
             query = """
                 INSERT INTO client_communications 
                 (client_id, breach_id, scenario_id, subject, body, status, created_by)
-                VALUES (?, ?, ?, ?, ?, ?, ?)
+                VALUES (%s, %s, %s, %s, %s, %s, %s)
             """
             cursor.execute(query, (
                 client_id,
@@ -185,7 +187,7 @@ class AuditDatabase:
             query = """
                 INSERT INTO audit_log 
                 (action_type, entity_type, entity_id, user_id, user_name, description)
-                VALUES (?, ?, ?, ?, ?, ?)
+                VALUES (%s, %s, %s, %s, %s, %s)
             """
             cursor.execute(query, (
                 action_type,
@@ -222,7 +224,7 @@ class AuditDatabase:
                 INSERT INTO approval_decisions 
                 (proposal_id, scenario_id, client_id, initiator, reviewer, 
                  decision_status, comments, decision_type, timestamp_created)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+                VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)
             """
             cursor.execute(query, (
                 decision_data.get('proposal_id'),
@@ -262,7 +264,7 @@ class AuditDatabase:
                 INSERT INTO approval_decisions 
                 (proposal_id, client_id, initiator, reviewer, decision_status, 
                  comments, decision_type, timestamp_created)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
             """
             cursor.execute(query, (
                 response_data.get('proposal_id'),
@@ -303,7 +305,7 @@ class AuditDatabase:
                 INSERT INTO client_submissions 
                 (submission_id, client_id, client_name, suggestion_data, 
                  submission_status, timestamp_created)
-                VALUES (?, ?, ?, ?, ?, ?)
+                VALUES (%s, %s, %s, %s, %s, %s)
             """
             cursor.execute(query, (
                 submission_data.get('submission_id'),
@@ -340,7 +342,7 @@ class AuditDatabase:
                 INSERT INTO approval_decisions 
                 (proposal_id, client_id, initiator, reviewer, decision_status, 
                  comments, decision_type, timestamp_created)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
             """
             cursor.execute(query, (
                 response_data.get('submission_id'),
@@ -365,7 +367,7 @@ class AuditDatabase:
             cursor = self.connection.cursor()
             query = """
                 SELECT * FROM approval_decisions 
-                WHERE proposal_id = ? 
+                WHERE proposal_id = %s 
                 ORDER BY timestamp_created ASC
             """
             cursor.execute(query, (proposal_id,))
@@ -384,7 +386,7 @@ class AuditDatabase:
             cursor = self.connection.cursor()
             query = """
                 SELECT * FROM approval_decisions 
-                WHERE client_id = ? AND decision_type = 'RM_DECISION' 
+                WHERE client_id = %s AND decision_type = 'RM_DECISION' 
                 AND decision_status IN ('RM_APPROVED', 'RM_MODIFICATION_REQUESTED')
                 ORDER BY timestamp_created DESC
             """
@@ -421,16 +423,18 @@ class AuditDatabase:
         """Retrieve approval history for a client"""
         try:
             cursor = self.connection.cursor()
+            # Note: pymssql uses LIMIT instead of TOP
             query = f"""
-                SELECT TOP {limit}
+                SELECT 
                     ra.approval_id, ra.scenario_id, ra.breach_id,
                     rs.scenario_type, pb.asset_type, pb.drift_pct,
                     ra.approval_status, ra.rm_name, ra.approved_at, ra.approval_comments
                 FROM rm_approvals ra
                 JOIN rebalancing_scenarios rs ON ra.scenario_id = rs.scenario_id
                 JOIN portfolio_breaches pb ON ra.breach_id = pb.breach_id
-                WHERE ra.client_id = ?
+                WHERE ra.client_id = %s
                 ORDER BY ra.approved_at DESC
+                LIMIT {limit}
             """
             cursor.execute(query, (client_id,))
             rows = cursor.fetchall()
