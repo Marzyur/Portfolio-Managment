@@ -1,0 +1,6 @@
+FROM python:3.11-slim
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+RUN python -c "import azure.ai.projects.models as m; print('Attributes:', [attr for attr in dir(m) if 'Agent' in attr])"
+RUN python -c "from azure.ai.projects.models import PromptAgentDefinition; print('SUCCESS')" || python -c "from azure.ai.projects.models import AgentDefinition; print('FALLBACK_SUCCESS')"

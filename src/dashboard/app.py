@@ -60,7 +60,8 @@ def get_audit_database():
 def load_portfolio_data() -> pd.DataFrame:
     """Primary data loader — Azure SQL newquantica database (no local fallback)."""
     try:
-        return pd.DataFrame() 
+        from database.portfolio_db import load_portfolio_flat
+        return load_portfolio_flat()
     except Exception as e:
         st.error(f"Error loading portfolio data: {e}")
         return pd.DataFrame()

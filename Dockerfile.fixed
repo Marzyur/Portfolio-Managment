@@ -1,0 +1,22 @@
+FROM python:3.11-slim
+WORKDIR /app
+COPY . .
+# Pre-install common dependencies and explicitly pin the failing library
+RUN pip install --no-cache-dir \
+    pandas==2.0.3 \
+    numpy==1.24.3 \
+    streamlit==1.28.1 \
+    azure-ai-projects==1.0.0b2 \
+    azure-identity \
+    azure-ai-inference \
+    python-dotenv \
+    sqlalchemy \
+    pymssql \
+    openai \
+    plotly \
+    yfinance \
+    scikit-learn
+# Final verification check - if this fails, the build fails
+RUN python -c "from azure.ai.projects.models import PromptAgentDefinition; print('VERIFIED: PromptAgentDefinition is available')"
+EXPOSE 8501
+ENTRYPOINT ["streamlit", "run", "src/dashboard/app.py", "--server.port=8501", "--server.address=0.0.0.0"]

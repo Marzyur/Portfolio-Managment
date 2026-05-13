@@ -14,7 +14,7 @@ from pathlib import Path
 import os
 
 from azure.ai.projects import AIProjectClient
-from azure.ai.projects.models import PromptAgentDefinition, CodeInterpreterTool
+import azure.ai.projects.models as projects_models
 from azure.identity import DefaultAzureCredential
 from dotenv import load_dotenv 
 load_dotenv()
@@ -100,9 +100,17 @@ class OrchestratedPortfolioMonitoringAgent:
     def _ensure_breach_detection_agent(self):
         """Create or update agent with CodeInterpreter tool for calculations"""
         try:
+            # Determine correct Agent Definition class
+            if hasattr(projects_models, "PromptAgentDefinition"):
+                AgentDef = projects_models.PromptAgentDefinition
+            elif hasattr(projects_models, "AgentDefinition"):
+                AgentDef = projects_models.AgentDefinition
+            else:
+                raise ImportError("Neither PromptAgentDefinition nor AgentDefinition found in azure.ai.projects.models")
+
             self.project_client.agents.create_version(
                 agent_name="portfolio-monitoring-agent",
-                definition=PromptAgentDefinition(
+                definition=AgentDef(
                     model=self.model,
                     instructions=(
                         "You are a portfolio compliance analyst. Your task is to calculate portfolio allocations, "
@@ -116,7 +124,7 @@ class OrchestratedPortfolioMonitoringAgent:
                         "6. Set severity: HIGH if drift > 15%, else MEDIUM\n\n"
                         "Return structured JSON with all breaches and calculations"
                     ),
-                    tools=[CodeInterpreterTool()]
+                    tools=[projects_models.CodeInterpreterTool()]
                 )
             )
             logger.debug("✓ Agent version 'portfolio-monitoring-agent' created/updated")

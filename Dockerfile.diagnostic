@@ -1,0 +1,7 @@
+FROM python:3.11-slim
+WORKDIR /app
+COPY . .
+RUN pip install --no-cache-dir -r requirements.txt
+# Diagnostic check to see what is actually in the package
+RUN python -c "import azure.ai.projects.models; print('MODELS CONTENT:', [x for x in dir(azure.ai.projects.models) if 'Agent' in x])"
+ENTRYPOINT ["streamlit", "run", "src/dashboard/app.py", "--server.port=8501", "--server.address=0.0.0.0"]
